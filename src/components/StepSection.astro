@@ -257,6 +257,19 @@ const buttonClass =
     margin-top: 0.5rem;
   }
 
+  /* Qualification Rounds category list (contest-step-details/{locale}/step-qualif.html). */
+  .step-details-html :global(.qualif-patterns) {
+    list-style: none;
+    margin: 0.5rem 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .step-details-html :global(.qualif-patterns strong) {
+    color: var(--color-on-surface);
+  }
+
   .step-details-html :global(a:not(.beoi-lab-link)) {
     color: var(--color-primary);
     text-decoration: underline;
