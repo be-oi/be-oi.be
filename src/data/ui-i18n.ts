@@ -337,25 +337,25 @@ export interface ContestRegistrationStrings {
 const contestRegistrationByLocale: Record<Locale, ContestRegistrationStrings> = {
   en: {
     sectionAria: 'Contest registration',
-    openLabel: 'Register for beOI {edition}',
+    openLabel: 'Take part in beOI {edition}',
     openSupport: 'Brain Teaser and Qualification Rounds — school or home.',
     closedStatement: 'Registration is closed. The Qualification Rounds ended on {endDate}.',
   },
   fr: {
     sectionAria: 'Inscription au concours',
-    openLabel: 'S’inscrire à la beOI {edition}',
+    openLabel: 'Participer à la beOI {edition}',
     openSupport: 'Épreuve logique et Qualifications — à l’école ou à domicile.',
     closedStatement: 'Les inscriptions sont closes. Les Qualifications se sont terminées le {endDate}.',
   },
   nl: {
     sectionAria: 'Inschrijving voor de wedstrijd',
-    openLabel: 'Inschrijven voor beOI {edition}',
+    openLabel: 'Deelnemen aan beOI {edition}',
     openSupport: 'Hersenkraker en Kwalificatierondes — op school of thuis.',
     closedStatement: 'De inschrijvingen zijn gesloten. De Kwalificatierondes eindigden op {endDate}.',
   },
   de: {
     sectionAria: 'Wettbewerbsanmeldung',
-    openLabel: 'Anmeldung für beOI {edition}',
+    openLabel: 'An der beOI {edition} teilnehmen',
     openSupport: 'Denksport-Runde und Qualifikationsrunden — Schule oder Zuhause.',
     closedStatement:
       'Die Anmeldung ist geschlossen. Die Qualifikationsrunden endeten am {endDate}.',
