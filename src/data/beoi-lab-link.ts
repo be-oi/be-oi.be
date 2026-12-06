@@ -124,3 +124,8 @@ export function injectBeoiLabLinks(
     return beoiLabLinkHtml(lang, variant, { showLabelAlways: true, deepLink });
   });
 }
+
+/** Base URL for single-task Lab pages; append a task's `labSlug`. */
+export function beoiLabTaskBase(lang: string | undefined): string {
+  return `${beoiLabHref(lang)}a/`;
+}

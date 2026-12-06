@@ -20,6 +20,9 @@ _Avoid_: level, division
 What a participant must reach in one Qualification Round to qualify: a minimum number of tasks at each star level (0–4★ per task, 8 tasks per round), different per category. Public wording: goal, objectif, doel, Ziel. Requirements are cumulative: a 4★ task also counts as ≥3★, ≥2★ and ≥1★. Source of truth: the contest platform's `qualif27` profiles; the public copy in `src/data/contest-step-details/*/step-qualif.html` must match.
 _Avoid_: threshold score, minimum score, cut-off; in public copy also pattern, schéma, patroon, Muster (unclear to readers)
 
+**Contest language**:
+The language a participant took a round in on the contest platform (French, Dutch, German, English). Shown in the published results; not the same as the language of the site they read.
+
 **Contest platform**:
 The site at contest.be-oi.be, where contest registration happens.
 _Avoid_: this website, be-oi.be

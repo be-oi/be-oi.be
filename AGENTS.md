@@ -73,6 +73,10 @@ dist/                     # build output (gitignored); also sitemap-*.xml from @
 - Head metadata (description, Open Graph, Twitter, canonical, hreflang, favicon) is emitted by `BaseLayout`. Hreflang and the sitemap include every locale in `contentLocales`.
 - Prefer keeping copy in locale-specific page files or the matching data modules above rather than hard-coding only one language in shared components.
 
+## Published step results
+
+Dropping an anonymised aggregate `src/data/results/<step-id>.json` makes the "Results & stats" panel appear on that step (all locales, no code change). Format and rules: `src/data/results/README.md`. The build validates the file and fails with a clear message. Never commit the raw contest-platform export.
+
 ## Coding conventions
 
 - Indentation: 2 spaces (see `.editorconfig`).

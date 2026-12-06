@@ -8,6 +8,7 @@ import ContestPoster from '../../components/ContestPoster.astro';
 import MailingListForm from '../../components/MailingListForm.astro';
 import ContestRegistration from '../../components/ContestRegistration.astro';
 import { getContestSteps } from '../../data/contest-steps';
+import { getStepResults } from '../../data/results';
 
 const contestSteps = getContestSteps('en');
 ---
@@ -60,6 +61,7 @@ const contestSteps = getContestSteps('en');
           tags={step.tags}
           detailsHtml={step.detailsHtml}
           cta={step.cta}
+          results={getStepResults(step.id)}
           accent={step.accent}
           reverse={i % 2 === 1}
           whiteBand={i % 2 === 0}

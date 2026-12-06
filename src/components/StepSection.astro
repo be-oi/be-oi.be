@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { injectBeoiLabLinks } from '../data/beoi-lab-link';
+import { beoiLabTaskBase, injectBeoiLabLinks } from '../data/beoi-lab-link';
 import type { StepAccent, StepTag, StepTagKind } from '../data/contest-steps';
 import type { StepImage } from '../data/contest-steps/images';
 import { defaultLocale } from '../data/i18n';
 import { expandRegistrationTokens } from '../data/registration-window';
-import { resolveLocale, stepSectionStrings } from '../data/ui-i18n';
+import { resolveLocale, resultsStrings, stepSectionStrings } from '../data/ui-i18n';
+import type { ResultsSummary } from '../data/results/model';
 import type { ComponentProps } from 'astro/types';
 
 type IconName = ComponentProps<typeof Icon>['name'];
@@ -31,6 +32,11 @@ interface Props {
    * matching About / National team section bands.
    */
   whiteBand?: boolean;
+  /** Published results: summary rendered here, detail fetched when the panel opens. */
+  results?: {
+    summary: ResultsSummary;
+    detailUrl: string;
+  };
   /** Locale for expandable panel labels. Defaults to site defaultLocale. */
   lang?: string;
 }
@@ -48,6 +54,7 @@ const {
   accent = 'primary',
   reverse = false,
   whiteBand = false,
+  results,
   lang = defaultLocale,
 } = Astro.props;
 
@@ -72,6 +79,11 @@ const tagIcons: Record<StepTagKind, IconName | null> = {
 };
 
 const hasDetails = resolvedDetailsHtml.trim().length > 0;
+const resultsLabels = resultsStrings(lang);
+const numberFormat = new Intl.NumberFormat(resolveLocale(lang));
+const panelsName = `${id}-panels`;
+const resultCategoryKeys = ['primary', 'cadet', 'junior', 'senior'] as const;
+const resultLanguageKeys = ['fr', 'nl', 'de', 'en'] as const;
 const hasCta = Boolean(cta?.href && cta?.label);
 const buttonClass =
   'inline-flex items-center justify-center gap-xs min-h-11 font-label text-label-md text-primary border-2 border-primary/30 bg-primary/5 hover:bg-primary/10 px-5 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
@@ -105,7 +117,7 @@ const buttonClass =
       <p class="text-body-lg font-body text-on-surface-variant mb-md max-w-2xl">
         {description}
       </p>
-      <div class:list={['flex flex-wrap gap-sm', (hasDetails || hasCta) && 'mb-md']}>
+      <div class:list={['flex flex-wrap gap-sm', (hasDetails || hasCta || results) && 'mb-md']}>
         {tags.map((tag) => {
           const icon = tagIcons[tag.kind];
           return (
@@ -130,8 +142,9 @@ const buttonClass =
         </a>
       )}
 
+      <div class:list={['step-panels flex flex-wrap items-start gap-sm', !(hasDetails || results) && 'hidden']}>
       {hasDetails && (
-        <details class="step-details">
+        <details class="step-details" name={panelsName}>
           <summary class:list={['step-details-summary cursor-pointer select-none', buttonClass]}>
             <span class="step-details-label-closed inline-flex items-center gap-xs">
               {stepLabels.showMore}
@@ -147,9 +160,74 @@ const buttonClass =
           </div>
         </details>
       )}
+
+      {results && (
+        <details
+          class="step-details step-results"
+          id={`${id}-results`}
+          name={panelsName}
+          data-results-panel
+          data-lang={resolveLocale(lang)}
+          data-step-id={id}
+          data-detail-url={results.detailUrl}
+          data-lab-base={beoiLabTaskBase(lang)}
+          data-strings={JSON.stringify(resultsLabels)}
+        >
+          <summary class:list={['step-details-summary cursor-pointer select-none', buttonClass]}>
+            <span class="step-details-label-closed inline-flex items-center gap-xs">
+              {stepLabels.showResults}
+              <Icon name="expand_more" class="text-[1.125rem]" />
+            </span>
+            <span class="step-details-label-open items-center gap-xs">
+              {stepLabels.hideResults}
+              <Icon name="expand_less" class="text-[1.125rem]" />
+            </span>
+          </summary>
+          <div class="step-details-html step-results-html mt-lg pt-md border-t border-outline-variant/50">
+            <h3>{resultsLabels.title}</h3>
+            <p class="results-total">
+              <strong>{resultsLabels.totalParticipants.replace('{count}', numberFormat.format(results.summary.total))}</strong>
+            </p>
+            <p class="results-definition">{resultsLabels.participantDefinition}</p>
+            <div class="results-figures">
+              <section>
+                <h4 class="results-subheading">{resultsLabels.perCategoryHeading}</h4>
+                <ul class="results-list">
+                  {resultCategoryKeys.map((key) => (
+                    <li>
+                      <span>{resultsLabels.categoryNames[key]}</span>
+                      <strong>{numberFormat.format(results.summary.categories[key])}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <section>
+                <h4 class="results-subheading">{resultsLabels.perLanguageHeading}</h4>
+                <ul class="results-list">
+                  {resultLanguageKeys.map((key) => (
+                    <li>
+                      <span>{resultsLabels.languageNames[key]}</span>
+                      <strong>{numberFormat.format(results.summary.languages[key])}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+            <p class="results-status" data-results-status hidden></p>
+            <div data-results-interactive hidden></div>
+            <p class="results-note">{resultsLabels.privacyNote}</p>
+          </div>
+        </details>
+      )}
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { initResultsPanels } from '../scripts/results-panel';
+  initResultsPanels();
+</script>
 
 <style>
   .step-section {
@@ -278,5 +356,212 @@ const buttonClass =
 
   .step-details-html :global(a:not(.beoi-lab-link):hover) {
     text-decoration-thickness: 2px;
+  }
+
+  /* An open panel takes the full body width so its full-bleed breakout keeps working. */
+  .step-panels > .step-details[open] {
+    flex-basis: 100%;
+  }
+
+  /* Results & stats panel (content built by scripts/results-panel.ts). */
+  .step-results-html :global(.results-total) {
+    font-size: var(--text-headline-md);
+    color: var(--color-on-surface);
+  }
+
+  .step-results-html :global(.results-definition),
+  .step-results-html :global(.results-explanation),
+  .step-results-html :global(.results-note) {
+    font-size: 0.9375rem;
+    margin-top: 0.25rem;
+  }
+
+  .step-results-html :global(.results-figures) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .step-results-html :global(.results-subheading) {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    color: var(--color-on-surface);
+    margin: 1.25rem 0 0.25rem;
+  }
+
+  .step-results-html :global(.results-figures .results-subheading) {
+    margin-top: 0;
+  }
+
+  .step-results-html :global(.results-list) {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+    color: var(--color-on-surface-variant);
+  }
+
+  .step-results-html :global(.results-list li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px dashed var(--color-outline-variant);
+  }
+
+  .step-results-html :global(.results-status) {
+    margin: 1rem 0;
+  }
+
+  .step-results-html :global(.results-tabs) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .step-results-html :global(.results-tab) {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 9999px;
+    border: 2px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
+    background: transparent;
+    color: var(--color-primary);
+    font-family: var(--font-label);
+    cursor: pointer;
+  }
+
+  .step-results-html :global(.results-tab[aria-selected='true']) {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .step-results-html :global(.results-tab:focus-visible),
+  .step-results-html :global(.results-input:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .step-results-html :global(.results-field) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .step-results-html :global(.results-field-label) {
+    font-weight: 700;
+    color: var(--color-on-surface);
+  }
+
+  .step-results-html :global(.results-input) {
+    width: 8rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 2px solid var(--color-outline-variant);
+    border-radius: 0.5rem;
+    background: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+  }
+
+  .step-results-html :global(.results-message) {
+    min-height: 1.5rem;
+    margin-top: 0.25rem;
+    color: var(--color-error, #b3261e);
+  }
+
+  .step-results-html :global(.results-rank) {
+    font-weight: 700;
+    color: var(--color-on-surface);
+    margin-top: 0.25rem;
+  }
+
+  .step-results-html :global(.results-chart) {
+    display: block;
+    width: 100%;
+    max-width: 52rem;
+    height: auto;
+    margin-top: 0.5rem;
+    overflow: visible;
+  }
+
+  .step-results-html :global(.results-area) {
+    fill: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    stroke: var(--color-primary);
+    stroke-width: 1;
+  }
+
+  .step-results-html :global(.results-grid) {
+    stroke: var(--color-outline-variant);
+    stroke-dasharray: 3 3;
+  }
+
+  .step-results-html :global(.results-tick),
+  .step-results-html :global(.results-axis-title) {
+    fill: var(--color-on-surface-variant);
+    font-size: 11px;
+  }
+
+  .step-results-html :global(.results-arrow line) {
+    stroke: var(--color-on-surface);
+    stroke-width: 2.5;
+  }
+
+  .step-results-html :global(.results-arrow path) {
+    fill: var(--color-on-surface);
+  }
+
+  .step-results-html :global(.results-tasks) {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 52rem;
+  }
+
+  .step-results-html :global(.results-task) {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 2fr 3.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-on-surface);
+  }
+
+  .step-results-html :global(.results-task-pct) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step-results-html :global(.results-bar-track) {
+    height: 0.75rem;
+    border-radius: 9999px;
+    background: var(--color-surface-container-high, rgba(0, 0, 0, 0.08));
+    overflow: hidden;
+  }
+
+  .step-results-html :global(.results-bar) {
+    height: 100%;
+    width: 0;
+    border-radius: 9999px;
+    background: var(--color-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .step-results-html :global(.results-bar) {
+      transition: width 0.5s ease-in-out;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .step-results-html :global(.results-task) {
+      grid-template-columns: 1fr 3.5rem;
+    }
+
+    .step-results-html :global(.results-task-name) {
+      grid-column: 1 / -1;
+    }
   }
 </style>

@@ -299,24 +299,35 @@ export function footerStrings(lang: string | undefined): FooterStrings {
 export interface StepSectionStrings {
   showMore: string;
   hideDetails: string;
+  /** "Results & stats" button, shown only when results are published. */
+  showResults: string;
+  hideResults: string;
 }
 
 const stepSectionByLocale: Record<Locale, StepSectionStrings> = {
   en: {
     showMore: 'Show more details',
     hideDetails: 'Hide details',
+    showResults: 'Results & stats',
+    hideResults: 'Hide results',
   },
   fr: {
     showMore: 'Plus de détails',
     hideDetails: 'Masquer les détails',
+    showResults: 'Résultats et stats',
+    hideResults: 'Masquer les résultats',
   },
   nl: {
     showMore: 'Meer details',
     hideDetails: 'Details verbergen',
+    showResults: 'Resultaten en stats',
+    hideResults: 'Resultaten verbergen',
   },
   de: {
     showMore: 'Mehr Details',
     hideDetails: 'Details ausblenden',
+    showResults: 'Ergebnisse & Statistiken',
+    hideResults: 'Ergebnisse ausblenden',
   },
 };
 
@@ -364,4 +375,159 @@ const contestRegistrationByLocale: Record<Locale, ContestRegistrationStrings> = 
 
 export function contestRegistrationStrings(lang: string | undefined): ContestRegistrationStrings {
   return contestRegistrationByLocale[resolveLocale(lang)];
+}
+
+export interface ResultsStrings {
+  title: string;
+  /** Who counts as a participant. */
+  participantDefinition: string;
+  /** `{count}` is replaced with the formatted number. */
+  totalParticipants: string;
+  perCategoryHeading: string;
+  perLanguageHeading: string;
+  categoryNames: Record<'primary' | 'cadet' | 'junior' | 'senior', string>;
+  languageNames: Record<'fr' | 'nl' | 'de' | 'en', string>;
+  tabsAria: string;
+  chartHeading: string;
+  /** Explains the chart and the score field. */
+  explanation: string;
+  /** `{category}`, `{count}` are replaced. */
+  chartAria: string;
+  xAxis: string;
+  yAxis: string;
+  scoreLabel: string;
+  /** `{max}` is replaced with the maximum score. */
+  scoreOutOfRange: string;
+  scoreInvalid: string;
+  /** `{rank}` (ordinal), `{total}`, `{category}`, `{percent}`. */
+  rankSentence: string;
+  /** `{from}`, `{to}` (ordinals), `{total}`, `{category}`, `{percent}`. */
+  tieSentence: string;
+  rankDisclaimer: string;
+  tasksHeading: string;
+  tasksNote: string;
+  loading: string;
+  error: string;
+  /** Opens beOI Lab in a new tab; appended to the task link's accessible name. */
+  labLinkSuffix: string;
+  privacyNote: string;
+}
+
+const resultsByLocale: Record<Locale, ResultsStrings> = {
+  en: {
+    title: 'Results & stats',
+    participantDefinition: 'A participant is anyone who submitted at least one answer.',
+    totalParticipants: '{count} participants',
+    perCategoryHeading: 'By category',
+    perLanguageHeading: 'By contest language',
+    categoryNames: { primary: 'Primary', cadet: 'Cadet', junior: 'Junior', senior: 'Senior' },
+    languageNames: { fr: 'French', nl: 'Dutch', de: 'German', en: 'English' },
+    tabsAria: 'Category',
+    chartHeading: 'How scores were spread',
+    explanation:
+      'Each column is one participant, from the highest score to the lowest. Read the score on the vertical axis and the position on the horizontal axis. Type your own score to see where it falls.',
+    chartAria: 'Sorted scores of the {count} participants in {category}',
+    xAxis: 'Participant position',
+    yAxis: 'Score',
+    scoreLabel: 'Your score',
+    scoreOutOfRange: 'Enter a score between 0 and {max}.',
+    scoreInvalid: 'Enter a number, for example 42 or 42.5.',
+    rankSentence: 'Around {rank} out of {total} in {category} (top {percent}%).',
+    tieSentence: 'Tied {from}–{to} out of {total} in {category} (top {percent}%).',
+    rankDisclaimer: 'This is only an indication: the Brain Teaser Round never decides who advances.',
+    tasksHeading: 'Average score per task',
+    tasksNote: 'Shown as a percentage of each task\'s maximum score, in task order.',
+    loading: 'Loading results…',
+    error: 'The results could not be loaded. Please reload the page and try again.',
+    labLinkSuffix: '(opens beOI Lab)',
+    privacyNote: 'Anonymous aggregate statistics only: no names, schools or individual records.',
+  },
+  fr: {
+    title: 'Résultats et stats',
+    participantDefinition: 'Est considéré comme participant toute personne ayant soumis au moins une réponse.',
+    totalParticipants: '{count} participants',
+    perCategoryHeading: 'Par catégorie',
+    perLanguageHeading: 'Par langue du concours',
+    categoryNames: { primary: 'Primaire', cadet: 'Cadet', junior: 'Junior', senior: 'Senior' },
+    languageNames: { fr: 'Français', nl: 'Néerlandais', de: 'Allemand', en: 'Anglais' },
+    tabsAria: 'Catégorie',
+    chartHeading: 'Répartition des scores',
+    explanation:
+      'Chaque colonne représente un participant, du meilleur score au plus faible. Lis le score sur l\'axe vertical et la position sur l\'axe horizontal. Encode ton propre score pour voir où il se situe.',
+    chartAria: 'Scores triés des {count} participants en {category}',
+    xAxis: 'Position du participant',
+    yAxis: 'Score',
+    scoreLabel: 'Ton score',
+    scoreOutOfRange: 'Encode un score compris entre 0 et {max}.',
+    scoreInvalid: 'Encode un nombre, par exemple 42 ou 42,5.',
+    rankSentence: 'Environ {rank} sur {total} en {category} (top {percent} %).',
+    tieSentence: 'Ex æquo {from}–{to} sur {total} en {category} (top {percent} %).',
+    rankDisclaimer: 'Ce n\'est qu\'une indication : l\'Épreuve logique ne décide jamais qui passe à l\'étape suivante.',
+    tasksHeading: 'Score moyen par tâche',
+    tasksNote: 'Exprimé en pourcentage du score maximum de chaque tâche, dans l\'ordre des tâches.',
+    loading: 'Chargement des résultats…',
+    error: 'Les résultats n\'ont pas pu être chargés. Recharge la page et réessaie.',
+    labLinkSuffix: '(ouvre beOI Lab)',
+    privacyNote: 'Statistiques agrégées anonymes uniquement : aucun nom, aucune école, aucune donnée individuelle.',
+  },
+  nl: {
+    title: 'Resultaten en stats',
+    participantDefinition: 'Een deelnemer is iedereen die minstens één antwoord heeft ingediend.',
+    totalParticipants: '{count} deelnemers',
+    perCategoryHeading: 'Per categorie',
+    perLanguageHeading: 'Per wedstrijdtaal',
+    categoryNames: { primary: 'Lager', cadet: 'Belofte', junior: 'Junior', senior: 'Senior' },
+    languageNames: { fr: 'Frans', nl: 'Nederlands', de: 'Duits', en: 'Engels' },
+    tabsAria: 'Categorie',
+    chartHeading: 'Spreiding van de scores',
+    explanation:
+      'Elke kolom is één deelnemer, van de hoogste score naar de laagste. Lees de score af op de verticale as en de positie op de horizontale as. Vul je eigen score in om te zien waar die valt.',
+    chartAria: 'Gesorteerde scores van de {count} deelnemers in {category}',
+    xAxis: 'Positie van de deelnemer',
+    yAxis: 'Score',
+    scoreLabel: 'Jouw score',
+    scoreOutOfRange: 'Geef een score in tussen 0 en {max}.',
+    scoreInvalid: 'Geef een getal in, bijvoorbeeld 42 of 42,5.',
+    rankSentence: 'Ongeveer {rank} van {total} in {category} (top {percent}%).',
+    tieSentence: 'Gedeeld {from}–{to} van {total} in {category} (top {percent}%).',
+    rankDisclaimer: 'Dit is slechts een indicatie: de Hersenkraker bepaalt nooit wie doorgaat.',
+    tasksHeading: 'Gemiddelde score per opdracht',
+    tasksNote: 'Weergegeven als percentage van de maximumscore van elke opdracht, in volgorde van de opdrachten.',
+    loading: 'Resultaten laden…',
+    error: 'De resultaten konden niet geladen worden. Laad de pagina opnieuw en probeer nog eens.',
+    labLinkSuffix: '(opent beOI Lab)',
+    privacyNote: 'Enkel anonieme, geaggregeerde statistieken: geen namen, scholen of individuele gegevens.',
+  },
+  de: {
+    title: 'Ergebnisse & Statistiken',
+    participantDefinition: 'Als Teilnehmende zählen alle, die mindestens eine Antwort abgegeben haben.',
+    totalParticipants: '{count} Teilnehmende',
+    perCategoryHeading: 'Nach Kategorie',
+    perLanguageHeading: 'Nach Wettbewerbssprache',
+    categoryNames: { primary: 'Primary', cadet: 'Cadet', junior: 'Junior', senior: 'Senior' },
+    languageNames: { fr: 'Französisch', nl: 'Niederländisch', de: 'Deutsch', en: 'Englisch' },
+    tabsAria: 'Kategorie',
+    chartHeading: 'Verteilung der Punktzahlen',
+    explanation:
+      'Jede Säule steht für eine teilnehmende Person, von der höchsten zur niedrigsten Punktzahl. Lies die Punktzahl auf der senkrechten Achse und die Position auf der waagrechten Achse ab. Gib deine eigene Punktzahl ein, um zu sehen, wo sie liegt.',
+    chartAria: 'Sortierte Punktzahlen der {count} Teilnehmenden in {category}',
+    xAxis: 'Position der Teilnehmenden',
+    yAxis: 'Punktzahl',
+    scoreLabel: 'Deine Punktzahl',
+    scoreOutOfRange: 'Gib eine Punktzahl zwischen 0 und {max} ein.',
+    scoreInvalid: 'Gib eine Zahl ein, zum Beispiel 42 oder 42,5.',
+    rankSentence: 'Etwa {rank} von {total} in {category} (Top {percent} %).',
+    tieSentence: 'Geteilt {from}–{to} von {total} in {category} (Top {percent} %).',
+    rankDisclaimer: 'Das ist nur ein Anhaltspunkt: Die Denksport-Runde entscheidet nie, wer weiterkommt.',
+    tasksHeading: 'Durchschnittliche Punktzahl pro Aufgabe',
+    tasksNote: 'Angegeben als Prozentsatz der Maximalpunktzahl jeder Aufgabe, in Reihenfolge der Aufgaben.',
+    loading: 'Ergebnisse werden geladen…',
+    error: 'Die Ergebnisse konnten nicht geladen werden. Lade die Seite neu und versuche es erneut.',
+    labLinkSuffix: '(öffnet beOI Lab)',
+    privacyNote: 'Nur anonyme, zusammengefasste Statistiken: keine Namen, Schulen oder Einzeldaten.',
+  },
+};
+
+export function resultsStrings(lang: string | undefined): ResultsStrings {
+  return resultsByLocale[resolveLocale(lang)];
 }
