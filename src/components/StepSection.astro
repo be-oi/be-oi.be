@@ -215,7 +215,6 @@ const buttonClass =
             </div>
             <p class="results-status" data-results-status hidden></p>
             <div data-results-interactive hidden></div>
-            <p class="results-note">{resultsLabels.privacyNote}</p>
           </div>
         </details>
       )}
@@ -360,6 +359,10 @@ const buttonClass =
 
   /* An open panel takes the full body width so its full-bleed breakout keeps working. */
   .step-panels > .step-details[open] {
+    display: contents;
+  }
+
+  .step-panels > .step-details[open] > .step-details-html {
     flex-basis: 100%;
   }
 

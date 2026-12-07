@@ -216,7 +216,6 @@ class ResultsPanel {
     this.arrowGroup = svg('g', { class: 'results-arrow' });
     this.chartSvg.append(this.axisGroup, this.pathEl, this.arrowGroup);
     view.append(this.chartSvg);
-    view.append(el('p', { class: 'results-note' }, this.t.rankDisclaimer));
 
     // Tasks
     view.append(el('h4', { class: 'results-subheading' }, this.t.tasksHeading));

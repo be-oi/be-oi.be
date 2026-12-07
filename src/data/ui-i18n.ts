@@ -403,14 +403,12 @@ export interface ResultsStrings {
   rankSentence: string;
   /** `{from}`, `{to}` (ordinals), `{total}`, `{category}`, `{percent}`. */
   tieSentence: string;
-  rankDisclaimer: string;
   tasksHeading: string;
   tasksNote: string;
   loading: string;
   error: string;
   /** Opens beOI Lab in a new tab; appended to the task link's accessible name. */
   labLinkSuffix: string;
-  privacyNote: string;
 }
 
 const resultsByLocale: Record<Locale, ResultsStrings> = {
@@ -434,13 +432,11 @@ const resultsByLocale: Record<Locale, ResultsStrings> = {
     scoreInvalid: 'Enter a number, for example 27 or 27.5.',
     rankSentence: 'Around {rank} out of {total} in {category} (top {percent}%).',
     tieSentence: 'Tied {from}–{to} out of {total} in {category} (top {percent}%).',
-    rankDisclaimer: 'This is only an indication: the Brain Teaser Round never decides who advances.',
     tasksHeading: 'Average stars per task',
     tasksNote: 'Shown as a percentage of each task\'s maximum number of stars, in task order.',
     loading: 'Loading results…',
     error: 'The results could not be loaded. Please reload the page and try again.',
     labLinkSuffix: '(opens beOI Lab)',
-    privacyNote: 'Anonymous aggregate statistics only: no names, schools or individual records.',
   },
   fr: {
     title: 'Résultats et stats',
@@ -462,13 +458,11 @@ const resultsByLocale: Record<Locale, ResultsStrings> = {
     scoreInvalid: 'Encode un nombre, par exemple 27 ou 27,5.',
     rankSentence: 'Environ {rank} sur {total} en {category} (top {percent} %).',
     tieSentence: 'Ex æquo {from}–{to} sur {total} en {category} (top {percent} %).',
-    rankDisclaimer: 'Ce n\'est qu\'une indication : l\'Épreuve logique ne décide jamais qui passe à l\'étape suivante.',
     tasksHeading: 'Nombre moyen d\'étoiles par tâche',
     tasksNote: 'Exprimé en pourcentage du nombre maximum d\'étoiles de chaque tâche, dans l\'ordre des tâches.',
     loading: 'Chargement des résultats…',
     error: 'Les résultats n\'ont pas pu être chargés. Recharge la page et réessaie.',
     labLinkSuffix: '(ouvre beOI Lab)',
-    privacyNote: 'Statistiques agrégées anonymes uniquement : aucun nom, aucune école, aucune donnée individuelle.',
   },
   nl: {
     title: 'Resultaten en stats',
@@ -490,13 +484,11 @@ const resultsByLocale: Record<Locale, ResultsStrings> = {
     scoreInvalid: 'Geef een getal in, bijvoorbeeld 27 of 27,5.',
     rankSentence: 'Ongeveer {rank} van {total} in {category} (top {percent}%).',
     tieSentence: 'Gedeeld {from}–{to} van {total} in {category} (top {percent}%).',
-    rankDisclaimer: 'Dit is slechts een indicatie: de Hersenkraker bepaalt nooit wie doorgaat.',
     tasksHeading: 'Gemiddeld aantal sterren per opdracht',
     tasksNote: 'Weergegeven als percentage van het maximumaantal sterren van elke opdracht, in volgorde van de opdrachten.',
     loading: 'Resultaten laden…',
     error: 'De resultaten konden niet geladen worden. Laad de pagina opnieuw en probeer nog eens.',
     labLinkSuffix: '(opent beOI Lab)',
-    privacyNote: 'Enkel anonieme, geaggregeerde statistieken: geen namen, scholen of individuele gegevens.',
   },
   de: {
     title: 'Ergebnisse & Statistiken',
@@ -518,13 +510,11 @@ const resultsByLocale: Record<Locale, ResultsStrings> = {
     scoreInvalid: 'Gib eine Zahl ein, zum Beispiel 27 oder 27,5.',
     rankSentence: 'Etwa {rank} von {total} in {category} (Top {percent} %).',
     tieSentence: 'Geteilt {from}–{to} von {total} in {category} (Top {percent} %).',
-    rankDisclaimer: 'Das ist nur ein Anhaltspunkt: Die Denksport-Runde entscheidet nie, wer weiterkommt.',
     tasksHeading: 'Durchschnittliche Sternezahl pro Aufgabe',
     tasksNote: 'Angegeben als Prozentsatz der maximalen Sternezahl jeder Aufgabe, in Reihenfolge der Aufgaben.',
     loading: 'Ergebnisse werden geladen…',
     error: 'Die Ergebnisse konnten nicht geladen werden. Lade die Seite neu und versuche es erneut.',
     labLinkSuffix: '(öffnet beOI Lab)',
-    privacyNote: 'Nur anonyme, zusammengefasste Statistiken: keine Namen, Schulen oder Einzeldaten.',
   },
 };
 
