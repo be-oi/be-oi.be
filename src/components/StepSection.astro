@@ -358,12 +358,44 @@ const buttonClass =
   }
 
   /* An open panel takes the full body width so its full-bleed breakout keeps working. */
+  .step-panels {
+    width: 100%;
+  }
+
   .step-panels > .step-details[open] {
     display: contents;
   }
 
   .step-panels > .step-details[open] > .step-details-html {
-    flex-basis: 100%;
+    flex: 0 0 var(--section-w);
+  }
+
+  /* Desktop: the open panel breaks out to the full section width. Percentages resolve to 0
+     under display: contents, so use container units: --section-w is the section's width
+     (registered so it is resolved on .step-body), and the button row is its own container. */
+  @property --section-w {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  .step-body {
+    --section-w: 100cqi;
+  }
+
+  @media (min-width: 1024px) {
+    .step-panels {
+      container-type: inline-size;
+    }
+
+    .step-panels > .step-details[open] > .step-details-html {
+      width: var(--section-w);
+      max-width: var(--section-w);
+    }
+
+    .step-section:not(.step-section-reverse) .step-panels > .step-details[open] > .step-details-html {
+      margin-left: calc(100cqi - var(--section-w));
+    }
   }
 
   /* Results & stats panel (content built by scripts/results-panel.ts). */
