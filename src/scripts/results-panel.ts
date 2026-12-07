@@ -124,7 +124,18 @@ class ResultsPanel {
     this.requestedCategory = category;
     if (this.detail && category) this.selectCategory(category, false);
     this.root.open = true;
-    if (scroll) this.root.scrollIntoView({ block: 'start' });
+    if (scroll) {
+      this.scrollToPanel();
+      // Images above the panel may still be loading and shift it: scroll once more when done.
+      if (document.readyState !== 'complete') {
+        window.addEventListener('load', () => this.parseHash().match && this.scrollToPanel(), { once: true });
+      }
+    }
+  }
+
+  /** The open panel is `display: contents` (no box of its own), so scroll to its toggle button. */
+  private scrollToPanel(): void {
+    (this.root.querySelector('summary') ?? this.root).scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
   private async load(): Promise<void> {

@@ -398,6 +398,11 @@ const buttonClass =
     }
   }
 
+  /* Leave room for the sticky header when the URL hash scrolls to the results button. */
+  .step-results > .step-details-summary {
+    scroll-margin-top: 6rem;
+  }
+
   /* Results & stats panel (content built by scripts/results-panel.ts). */
   .step-results-html :global(.results-total) {
     font-size: var(--text-headline-md);
